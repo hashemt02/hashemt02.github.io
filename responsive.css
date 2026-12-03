@@ -27,7 +27,7 @@
 /* In a short landscape viewport, show the complete figure above its caption.
    Existing editor/notebook crops retain their intentionally cropped frames. */
 @media(orientation:landscape) and (max-height:600px){
- #project-dialog #dialog-content .detail-section :is(img,video):not(.radar-code-crop img,.radar-cfar-crop img){
+ #project-dialog #dialog-content .detail-section :is(img,video):not(.radar-code-crop img,.radar-cfar-crop img,.radar-media-frame img,.radar-media-frame video){
   width:auto;height:auto;max-width:100%;max-height:max(100px,calc(100dvh - 180px));
   aspect-ratio:auto;object-fit:contain;margin-inline:auto;
  }
@@ -99,15 +99,15 @@
 #dialog-content .radar-rainfall img{width:100%;height:auto;max-height:none;background:#14252c;border:0}
 
 /* Let the measurement plot use the reader width; keep deployment photos compact. */
-#dialog-content #radar-field .radar-rainfall{width:100%;max-width:100%;margin:28px 0}
-#dialog-content #radar-field .radar-rainfall>a{display:block;width:100%}
-#dialog-content #radar-field .radar-rainfall img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;background:#15242b}
-#dialog-content #radar-field .radar-rainfall figcaption{font-size:12px;line-height:1.65;margin:8px 0 0}
+#dialog-content #radar-dsp .radar-rainfall{width:100%;max-width:100%;margin:28px 0}
+#dialog-content #radar-dsp .radar-rainfall>a{display:block;width:100%}
+#dialog-content #radar-dsp .radar-rainfall img{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;background:#15242b}
+#dialog-content #radar-dsp .radar-rainfall figcaption{font-size:12px;line-height:1.65;margin:8px 0 0}
 #dialog-content .radar-field-gallery{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start;margin:28px 0}
 #dialog-content .radar-field-gallery .detail-figure{width:100%;min-width:0;max-width:100%;margin:0}
 #dialog-content .radar-field-gallery img{display:block;width:100%;height:300px;max-height:300px;object-fit:contain;background:transparent;border-radius:6px}
 #dialog-content .radar-field-gallery figcaption{font-size:12px;line-height:1.65;margin-top:10px;max-width:100%}
-@media(max-width:680px){#dialog-content .radar-field-gallery{grid-template-columns:1fr;gap:24px}#dialog-content .radar-field-gallery img{height:auto;max-height:320px}#dialog-content #radar-field .radar-rainfall{overflow-x:auto}#dialog-content #radar-field .radar-rainfall>a{min-width:640px}}
+@media(max-width:680px){#dialog-content .radar-field-gallery{grid-template-columns:1fr;gap:24px}#dialog-content .radar-field-gallery img{height:auto;max-height:320px}#dialog-content #radar-dsp .radar-rainfall{overflow-x:auto}#dialog-content #radar-dsp .radar-rainfall>a{min-width:640px}}
 
 #project-dialog #dialog-content .radar-cube-copy h4{font-size:21px;line-height:1.3;margin:0 0 12px}
 #project-dialog #dialog-content .radar-cube-copy p{font-size:17px;line-height:1.7;margin:0 0 25px}
@@ -243,7 +243,7 @@
 /* Phone layout shared by the homepage and all six project readers. */
 @media(max-width:680px){
  .site-header.pcb-canvas nav{width:100%;display:flex;flex-wrap:wrap;gap:10px 18px}
- .site-header.pcb-canvas nav a{display:inline-flex!important;align-items:center;min-height:36px}
+ .site-header.pcb-canvas nav a{display:inline-flex!important;align-items:center;min-height:44px}
  .site-header.pcb-canvas .brand{max-width:100%}
  .hero.pcb-canvas .hero-metadata p{font-size:13px;line-height:1.65}
  .hero.pcb-canvas .hero-recent-project{grid-template-columns:minmax(0,1fr) 86px;gap:12px}
@@ -330,3 +330,277 @@
  width:100%;max-width:100%;height:auto;max-height:none;margin:0;object-fit:contain;
 }
 #dialog-content .scope-layout-gallery.layout-slideshow .detail-figure>a{background:#c8c8c8;}
+
+#dialog-content .radar-processing-pair,
+#dialog-content .radar-reflector-result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  margin: 8px 0 12px;
+}
+#dialog-content .radar-processing-pair .detail-figure,
+#dialog-content .radar-reflector-analysis > .detail-figure {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+#dialog-content .radar-processing-pair figcaption,
+#dialog-content .radar-reflector-analysis > .detail-figure figcaption {
+  margin: 0 0 4px;
+}
+#dialog-content .radar-processing-pair img,
+#dialog-content .radar-reflector-analysis > .detail-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+#dialog-content .radar-reflector-result .reflector-animations {
+  grid-template-columns: repeat(2, minmax(0, 130px));
+  gap: 8px;
+}
+@media (max-width: 620px) {
+  #dialog-content .radar-reflector-result { grid-template-columns: 1fr; }
+}
+
+#dialog-content .radar-case-map { margin: 12px 0 18px; }
+#dialog-content .radar-case-map a {
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  padding: 9px 12px;
+}
+#dialog-content .radar-chapter {
+  margin: 18px 0 0;
+  padding-top: 14px;
+}
+#dialog-content .radar-chapter .radar-chapter-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+#dialog-content .radar-chapter-title span {
+  color: var(--accent);
+  font: 600 14px var(--mono);
+}
+#dialog-content .radar-chapter p { margin: 0 0 9px; }
+#dialog-content .radar-processing h4 { margin: 12px 0 6px; }
+#dialog-content .radar-evidence { margin: 6px 0 0; }
+#dialog-content .radar-evidence > summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 14px;
+}
+#dialog-content .radar-platform-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+  align-items: start;
+  gap: 14px;
+}
+#dialog-content .radar-platform-overview figure { margin: 0; width: 100%; }
+#dialog-content .radar-platform-overview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 245px;
+  object-fit: contain;
+}
+#dialog-content .radar-processing-pair,
+#dialog-content .radar-reflector-result { margin: 4px 0 10px; }
+@media (max-width: 560px) {
+  #dialog-content .radar-platform-overview,
+  #dialog-content .radar-processing-pair { grid-template-columns: 1fr; }
+}
+
+
+#dialog-content :is(.radar-hardware-pairs,.radar-code-pair,.radar-experience-photos) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  margin: 10px 0 14px;
+}
+#dialog-content .radar-hardware-pairs { max-width: 580px; margin-inline: auto; }
+#dialog-content :is(.radar-hardware-stack,.radar-code-pair,.radar-experience-photos) .detail-figure {
+  margin: 0; width: 100%; max-width: none; min-width: 0;
+}
+#dialog-content .radar-hardware-stack .detail-figure + .detail-figure {
+  width: min(100%, 240px);
+  margin: 6px auto 0;
+}
+#dialog-content .radar-media-frame { display: block; }
+#project-dialog #dialog-content .radar-media-frame :is(img,video) {
+  display: block; width: 100%; height: auto; max-height: none; margin: auto;
+}
+#project-dialog #dialog-content .radar-hardware-stack .radar-demo-loop {
+  width: min(100%, 230px);
+  max-height: none;
+}
+#project-dialog #dialog-content .radar-hardware-stack img { max-height: none; object-fit: contain; }
+#dialog-content :is(.radar-hardware-stack,.radar-code-pair,.radar-experience-photos) figcaption {
+  margin: 4px 0 0;
+}
+#dialog-content .radar-experience-photos img {
+  display: block; width: 100%; height: clamp(180px, 34vw, 350px);
+  object-fit: cover; object-position: center top;
+}
+#dialog-content .radar-method-heading {
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font: 600 17px/1.3 var(--display);
+  margin: 10px 0 4px;
+  padding-top: 8px;
+}
+#dialog-content .radar-reflector-evidence .reflector-animations { gap: 8px; }
+#dialog-content .radar-reflector-evidence .reflector-animations .detail-figure { margin-bottom: 4px; }
+#dialog-content .radar-reflector-analysis .reflector-rcs { padding-top: 8px; margin-top: 8px; }
+#dialog-content #radar-dsp .radar-rainfall { margin: 8px 0 0; }
+@media (max-width: 520px) {
+  #dialog-content .radar-code-pair { grid-template-columns: 1fr; }
+}
+
+#dialog-content .radar-reflector-analysis { min-width: 0; }
+#dialog-content .radar-reflector-analysis > .detail-figure img {
+  aspect-ratio: 2.65;
+  height: auto;
+  object-fit: fill;
+}
+#dialog-content #radar-dsp .radar-rainfall { max-width: 940px; }
+
+.lbnl-snapshot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.lbnl-snapshot-grid figure { margin: 0; min-width: 0; }
+.lbnl-snapshot-grid [hidden] { display: none; }
+.lbnl-snapshot-slides > figure > a,
+.lbnl-fixed-snapshot figure > a {
+  display: block;
+  background: #102026;
+}
+.lbnl-snapshot-grid img,
+.lbnl-snapshot-grid video {
+  display: block;
+  width: 100%;
+  height: clamp(245px, 34vw, 420px);
+  object-fit: contain;
+  margin: 0 auto;
+}
+.lbnl-snapshot-grid .hardware-bench-photo img,
+.lbnl-fixed-snapshot img { object-fit: cover; }
+.lbnl-snapshot-grid video { width: auto; max-width: 100%; }
+.chapter-lbnl .lbnl-snapshot-grid figcaption,
+.chapter-lbnl .lbnl-community-photo figcaption {
+  margin: 7px 0 0;
+  color: #b8d0d2;
+  font: 14px/1.5 'DM Sans', Arial, sans-serif;
+  letter-spacing: 0;
+}
+.lbnl-ripple-snapshot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  min-height: clamp(245px, 34vw, 420px);
+  gap: 6px;
+}
+.lbnl-ripple-snapshot img { height: auto; }
+.lbnl-ripple-snapshot span { display: block; margin-top: 4px; font-size: 13px; }
+.lbnl-snapshot-carousel { position: relative; }
+.lbnl-snapshot-controls button {
+  position: absolute;
+  z-index: 1;
+  top: calc(clamp(245px, 34vw, 420px) / 2);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #102026e8;
+  color: #fff;
+  cursor: pointer;
+  font: 28px/1 system-ui, sans-serif;
+}
+.lbnl-snapshot-controls [data-snapshot-prev] { left: 8px; }
+.lbnl-snapshot-controls [data-snapshot-next] { right: 8px; }
+@media (max-width: 640px) {
+  .lbnl-snapshot-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+#bytes.chapter-bytes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 62px);
+}
+#bytes .bytes-story-copy { margin-top: 16px; }
+#bytes .stat-grid { min-width: 0; margin-top: 20px; gap: 12px; }
+#bytes .stat-grid > div { padding: clamp(14px, 2vw, 24px); }
+#bytes .bytes-event { margin: 0; min-width: 0; }
+#bytes .bytes-event video {
+  width: min(100%, 335px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+}
+@media (max-width: 680px) {
+  #bytes.chapter-bytes { grid-template-columns: minmax(0, 1fr); }
+  #bytes .bytes-event video { width: min(100%, 260px); }
+}
+
+#about .about-photo {
+  background: #102026 url("assets/lab-portrait.jpg?v=8651") center / cover no-repeat;
+}
+#about .about-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(18px) brightness(.55);
+}
+#about .about-photo img {
+  inset: 7% 0 auto;
+  height: 86%;
+  object-position: 64% 24%;
+}
+
+.hero.pcb-canvas .hero-stage { padding-block: 18px 26px; }
+.hero.pcb-canvas .hero-networking { height: clamp(265px, 30vw, 380px); }
+.hero-latest {
+  margin-top: 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--pcb-line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--pcb-copper);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+.hero-latest:hover,
+.hero-latest:focus-visible { border-color: var(--pcb-copper); }
+
+#experience.experience-overview { padding-top: clamp(22px, 3vw, 38px); }
+#experience .section-head { display: block; margin-bottom: 20px; }
+#experience .section-head > p {
+  max-width: 76ch;
+  margin: 8px 0 0;
+}
+
+.chapter-lbnl .lbnl-plot-slide figcaption {
+  margin: 0 0 5px;
+  font-weight: 600;
+}
+
+.chapter-lbnl .lbnl-community-photo img {
+  height: auto;
+  aspect-ratio: 1.6;
+  object-position: center bottom;
+}
