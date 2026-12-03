@@ -604,3 +604,6 @@
   aspect-ratio: 1.6;
   object-position: center bottom;
 }
+
+#projects > .section-head { display: block; }
+#projects > .section-head > p { max-width: none; margin: 6px 0 0; }
