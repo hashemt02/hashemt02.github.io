@@ -607,3 +607,5 @@
 
 #projects > .section-head { display: block; }
 #projects > .section-head > p { max-width: none; margin: 6px 0 0; }
+
+.chapter-lbnl .lbnl-snapshot-slides > .lbnl-plot-slide > a { background: transparent; }
